@@ -1,0 +1,69 @@
+<Window x:Class="BokbutRing.UI.EditorWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="복붙링" Width="780" Height="460" MinWidth="660" MinHeight="420"
+        WindowStartupLocation="CenterScreen"
+        Background="{DynamicResource WindowBgBrush}"
+        FontFamily="{DynamicResource UiFont}">
+    <Grid Margin="28,20,28,24">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="290"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        <!-- 왼쪽: 묶음 탭 + 원 -->
+        <StackPanel Grid.Column="0" VerticalAlignment="Top" HorizontalAlignment="Center" Margin="0,12,0,0">
+            <ContentControl x:Name="TabsHost" HorizontalAlignment="Center" Focusable="False"/>
+            <ContentControl x:Name="RingHost" HorizontalAlignment="Center" Margin="0,22,0,0" Focusable="False"/>
+            <TextBlock Style="{StaticResource SubLabel}" HorizontalAlignment="Center" Margin="0,16,0,0" TextAlignment="Center"
+                       Text="칸을 눌러 문구를 등록하세요"/>
+        </StackPanel>
+
+        <!-- 오른쪽: 칸 편집 -->
+        <Grid Grid.Column="1" Margin="28,0,0,0">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+
+            <DockPanel Grid.Row="0" LastChildFill="True" Margin="0,0,0,12">
+                <Button x:Name="SettingsButton" DockPanel.Dock="Right" Style="{StaticResource LinkButton}"
+                        Content="⚙ 설정" ToolTip="메뉴 여는 방법·크기·모션·위치" Click="SettingsButton_Click" VerticalAlignment="Center"/>
+                <TextBlock x:Name="TitleText" Style="{StaticResource Label}" FontSize="26" FontWeight="Bold"
+                           VerticalAlignment="Center" Text="1묶음 · 1번"/>
+            </DockPanel>
+
+            <!-- 일반 칸 -->
+            <TextBox x:Name="SlotText" Grid.Row="1" Style="{StaticResource FieldBox}"
+                     AcceptsReturn="True" AcceptsTab="False" TextWrapping="Wrap"
+                     VerticalScrollBarVisibility="Auto" VerticalContentAlignment="Top"
+                     TextChanged="SlotText_TextChanged"/>
+
+            <!-- 가운데 원 안내 -->
+            <Border x:Name="CenterInfo" Grid.Row="1" Visibility="Collapsed" CornerRadius="6"
+                    Background="{DynamicResource SurfaceAltBrush}" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1" Padding="18,16">
+                <StackPanel>
+                    <TextBlock Style="{StaticResource Label}" TextWrapping="Wrap" LineHeight="22"
+                               Text="Ctrl+V를 짧게 누르면 마지막에 직접 복사한 내용이 그대로 붙습니다."/>
+                    <TextBlock Style="{StaticResource Label}" TextWrapping="Wrap" LineHeight="22" Margin="0,8,0,0"
+                               Text="길게 눌러 연 메뉴에서는 가운데를 클릭하면 같은 내용이 붙습니다."/>
+                    <TextBlock Style="{StaticResource SubLabel}" Margin="0,14,0,0"
+                               Text="이 칸은 편집할 수 없습니다. 복사한 내용은 이 화면에 보여 주지 않습니다."/>
+                </StackPanel>
+            </Border>
+
+            <DockPanel x:Name="Footer" Grid.Row="2" Margin="0,14,0,0" LastChildFill="True">
+                <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+                    <Button x:Name="ClearButton" Style="{StaticResource SecondaryButton}" Content="비우기" Click="ClearButton_Click" Margin="0,0,10,0"/>
+                    <Button x:Name="SaveButton" Style="{StaticResource PrimaryButton}" Content="저장" Click="SaveButton_Click" ToolTip="Ctrl+S"/>
+                </StackPanel>
+                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                    <TextBlock x:Name="StatusText" Style="{StaticResource SubLabel}" VerticalAlignment="Center"/>
+                    <Button x:Name="UndoButton" Style="{StaticResource LinkButton}" Content="되돌리기" Visibility="Collapsed"
+                            Click="UndoButton_Click" Margin="6,0,0,0"/>
+                </StackPanel>
+            </DockPanel>
+        </Grid>
+    </Grid>
+</Window>
